@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Firebase Form</title>
+</head>
+
+<body>
+
+<h2>Форма заявки</h2>
+
+<input id="name" placeholder="Введите имя"><br><br>
+<input id="email" placeholder="Введите email"><br><br>
+
+<button onclick="sendData()">Отправить</button>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDX-vMEQrdrSZaUrLIFrTz49bchQtKkWWE",
+  authDomain: "aruzhankani-c3e36.firebaseapp.com",
+  projectId: "aruzhankani-c3e36",
+  storageBucket: "aruzhankani-c3e36.firebasestorage.app",
+  messagingSenderId: "23653489730",
+  appId: "1:23653489730:web:669c3cb239aa2e05f3e1db",
+  measurementId: "G-GMEP3VQ9R5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.sendData = async function() {
+
+const name = document.getElementById("name").value;
+const email = document.getElementById("email").value;
+
+try {
+
+await addDoc(collection(db, "requests"), {
+name: name,
+email: email
+});
+
+alert("Данные успешно отправлены!");
+
+} catch (error) {
+
+alert("Ошибка: " + error);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
